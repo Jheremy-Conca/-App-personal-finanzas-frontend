@@ -3,7 +3,7 @@
     class="fixed inset-x-0 bottom-0 z-10 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] dark:border-slate-800 dark:bg-slate-900"
     aria-label="Secciones"
   >
-    <ul class="mx-auto grid max-w-md grid-cols-4">
+    <ul class="mx-auto grid max-w-md grid-cols-5">
       <li v-for="item in items" :key="item.to">
         <NuxtLink
           :to="item.to"
@@ -23,9 +23,12 @@
 const route = useRoute()
 const items = [
   { to: '/', label: 'Inicio', icon: '🏠' },
+  { to: '/movimientos', label: 'Movim.', icon: '🧾' },
   { to: '/metas', label: 'Metas', icon: '🎯' },
-  { to: '/prestamo', label: 'Préstamo', icon: '💳' },
   { to: '/plan', label: 'Plan', icon: '📅' },
+  { to: '/mas', label: 'Más', icon: '⋯' },
 ]
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+const MORE_PAGES = ['/mas', '/prestamo', '/reportes', '/respaldo']
+const isActive = (to: string) =>
+  to === '/' ? route.path === '/' : to === '/mas' ? MORE_PAGES.some((p) => route.path.startsWith(p)) : route.path.startsWith(to)
 </script>

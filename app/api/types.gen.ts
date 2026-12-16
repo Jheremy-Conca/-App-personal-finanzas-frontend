@@ -217,6 +217,54 @@ export type ConfirmPlanResultDto = {
     surplusCents: number;
 };
 
+export type CategorySpendingDto = {
+    categoryId: string;
+    name: string;
+    totalCents: number;
+    percent: number;
+};
+
+export type SpendingReportDto = {
+    from: string;
+    to: string;
+    totalCents: number;
+    items: Array<CategorySpendingDto>;
+};
+
+export type SavingsSeriesDto = {
+    fundId: string;
+    name: string;
+    balancesCents: Array<number>;
+};
+
+export type SavingsReportDto = {
+    months: Array<string>;
+    totalCents: Array<number>;
+    funds: Array<SavingsSeriesDto>;
+};
+
+export type RestoreDto = {
+    /**
+     * Confirmación explícita: esto reemplaza todos los datos
+     */
+    confirm: string;
+    /**
+     * El contenido del archivo JSON exportado
+     */
+    backup: {
+        [key: string]: unknown;
+    };
+};
+
+export type RestoreResultDto = {
+    funds: number;
+    movements: number;
+    plans: number;
+    goals: number;
+    loans: number;
+    categories: number;
+};
+
 export type LoginDto = {
     username: string;
     password: string;
@@ -434,6 +482,84 @@ export type ConfirmPlanResponses = {
 };
 
 export type ConfirmPlanResponse = ConfirmPlanResponses[keyof ConfirmPlanResponses];
+
+export type GetSpendingByCategoryData = {
+    body?: never;
+    path?: never;
+    query: {
+        from: string;
+        /**
+         * Incluido
+         */
+        to: string;
+    };
+    url: '/reports/spending-by-category';
+};
+
+export type GetSpendingByCategoryResponses = {
+    200: SpendingReportDto;
+};
+
+export type GetSpendingByCategoryResponse = GetSpendingByCategoryResponses[keyof GetSpendingByCategoryResponses];
+
+export type GetSavingsEvolutionData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Por defecto: el primer mes con movimientos de ahorro
+         */
+        from?: string;
+        /**
+         * Por defecto: el mes actual (Lima)
+         */
+        to?: string;
+    };
+    url: '/reports/savings-evolution';
+};
+
+export type GetSavingsEvolutionResponses = {
+    200: SavingsReportDto;
+};
+
+export type GetSavingsEvolutionResponse = GetSavingsEvolutionResponses[keyof GetSavingsEvolutionResponses];
+
+export type ExportJsonData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/export/json';
+};
+
+export type ExportJsonResponses = {
+    200: unknown;
+};
+
+export type ExportCsvData = {
+    body?: never;
+    path: {
+        dataset: string;
+    };
+    query?: never;
+    url: '/export/csv/{dataset}';
+};
+
+export type ExportCsvResponses = {
+    200: unknown;
+};
+
+export type RestoreJsonData = {
+    body: RestoreDto;
+    path?: never;
+    query?: never;
+    url: '/import/json';
+};
+
+export type RestoreJsonResponses = {
+    200: RestoreResultDto;
+};
+
+export type RestoreJsonResponse = RestoreJsonResponses[keyof RestoreJsonResponses];
 
 export type LoginData = {
     body: LoginDto;
