@@ -47,3 +47,10 @@ export function useHome() {
 
   return { summary, funds, categories, loading, error, load, addExpense }
 }
+
+/** Borra lo guardado del inicio: tras mover dinero (reparto, pago) o al salir, no se muestran números viejos. */
+export function clearHomeCache(): void {
+  useState('home-summary').value = null
+  useState('home-funds').value = []
+  useState('home-categories').value = []
+}

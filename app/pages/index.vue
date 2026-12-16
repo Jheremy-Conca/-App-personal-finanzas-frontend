@@ -1,5 +1,5 @@
 <template>
-  <div class="mx-auto min-h-dvh max-w-md pb-32">
+  <div class="pb-24">
     <AppHeader :username="session?.username ?? ''" @logout="logout" />
 
     <main class="mt-4 flex flex-col gap-4 px-4">
@@ -48,6 +48,13 @@
               Sueldo esperado: {{ formatSoles(summary.nextStep.expectedSalaryCents) }}
             </span>
           </p>
+          <NuxtLink
+            v-if="summary.nextStep.kind === 'CONFIRM_PLAN' && summary.nextStep.month"
+            :to="`/dia-de-pago?month=${summary.nextStep.month}`"
+            class="mt-3 flex min-h-12 items-center justify-center rounded-xl border-2 border-emerald-700 font-semibold text-emerald-800 active:bg-emerald-50 dark:border-emerald-400 dark:text-emerald-300"
+          >
+            Ya cobré: hacer el reparto
+          </NuxtLink>
           <p v-else class="mt-1 text-lg font-semibold">Todo al día. No hay repartos pendientes.</p>
         </section>
 
@@ -93,7 +100,7 @@
     <!-- Botón principal: anotar gasto (alcanzable con el pulgar) -->
     <div
       v-if="summary"
-      class="fixed inset-x-0 bottom-0 z-10 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent px-4 pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] dark:from-slate-950 dark:via-slate-950"
+      class="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent px-4 pt-6 pb-3 dark:from-slate-950 dark:via-slate-950"
     >
       <button
         type="button"
@@ -117,7 +124,7 @@
 
     <p
       v-if="toast"
-      class="fixed inset-x-4 bottom-28 z-30 mx-auto max-w-md rounded-xl bg-slate-900 p-4 text-center font-medium text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
+      class="fixed inset-x-4 bottom-40 z-30 mx-auto max-w-md rounded-xl bg-slate-900 p-4 text-center font-medium text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
       role="status"
     >
       {{ toast }}
