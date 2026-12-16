@@ -17,6 +17,13 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'es' },
       title: 'Finanzas',
+      // Aplica el tema guardado ANTES de pintar (evita el parpadeo claro→oscuro)
+      script: [
+        {
+          innerHTML:
+            "try{var t=localStorage.getItem('theme');if(t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}",
+        },
+      ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'theme-color', content: '#0f172a' },
