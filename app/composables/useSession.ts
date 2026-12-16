@@ -29,6 +29,7 @@ export function useSession() {
       await call(logout())
     } finally {
       session.value = null
+      clearHomeCache()
     }
   }
 

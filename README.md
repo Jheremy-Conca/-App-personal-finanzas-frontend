@@ -3,7 +3,16 @@
 Frontend de finanzas personales (un solo usuario, Perú: soles, America/Lima).
 Nuxt 4 · TypeScript · Tailwind CSS 4 · cliente HTTP generado desde el OpenAPI · pensado primero para celular.
 
-> Estado: **Fase 3**: login, inicio y registro rápido de gastos. Día de pago, metas, préstamo y plan llegan en la Fase 4; reportes, exportar y PWA en la Fase 5.
+> Estado: **Fase 4**: login, inicio, registro rápido, **día de pago**, **metas** (con fecha estimada), **préstamo** y **plan mensual** (planeado vs real). Reportes, exportar/restaurar y PWA llegan en la Fase 5.
+
+## Pantallas
+| Ruta | Qué hace |
+|---|---|
+| `/` | Cuánto puedes gastar, próximo paso, metas, deuda, botón "Anotar gasto" |
+| `/metas` | Fondos con saldo, metas, % de avance y mes estimado |
+| `/prestamo` | Deuda, pagos, fecha de término, registrar un pago, interés |
+| `/plan` y `/plan/AAAA-MM` | Meses del plan; detalle con "Plan" frente a "Real" |
+| `/dia-de-pago` | Ingresas lo que cobraste, ajustas el reparto propuesto y confirmas (avisa si sobra o falta) |
 
 ## Requisitos
 Node ≥ 22.22.3 y npm. La API (`finanzas-api`) corriendo en `http://localhost:3000` (ver su README).

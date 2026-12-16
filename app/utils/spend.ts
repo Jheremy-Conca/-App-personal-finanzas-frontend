@@ -6,8 +6,8 @@ export interface SourceFund {
 }
 
 /** Fondos desde los que se puede gastar a diario, en orden de preferencia. */
-export function spendableFunds(funds: SourceFund[]): SourceFund[] {
-  const rank = (f: SourceFund) => (f.kind === 'PERSONAL' ? 0 : f.kind === 'AVAILABLE' ? 1 : 9)
+export function spendableFunds(funds: SourceFund[], first: 'PERSONAL' | 'AVAILABLE' = 'PERSONAL'): SourceFund[] {
+  const rank = (f: SourceFund) => (f.kind === first ? 0 : f.kind === 'PERSONAL' || f.kind === 'AVAILABLE' ? 1 : 9)
   return funds.filter((f) => rank(f) < 9).sort((a, b) => rank(a) - rank(b))
 }
 

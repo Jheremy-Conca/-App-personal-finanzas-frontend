@@ -49,6 +49,7 @@
 <script setup lang="ts">
 import { ApiError } from '~/utils/api-error'
 
+definePageMeta({ layout: false })
 useHead({ title: 'Entrar · Finanzas' })
 const { signIn } = useSession()
 const username = ref('')

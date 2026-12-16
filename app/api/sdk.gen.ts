@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetSessionData, GetSessionResponses, GetSummaryData, GetSummaryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
+import type { ConfirmPlanData, ConfirmPlanResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSessionData, GetSessionResponses, GetSummaryData, GetSummaryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -87,6 +87,28 @@ export const updateLoanInterest = <ThrowOnError extends boolean = false>(options
  * Pantalla de inicio: cuánto puedo gastar, metas, deuda y próximo paso
  */
 export const getSummary = <ThrowOnError extends boolean = false>(options?: Options<GetSummaryData, ThrowOnError>): RequestResult<GetSummaryResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetSummaryResponses, unknown, ThrowOnError>({ url: '/summary', ...options });
+
+/**
+ * Meses del plan con su estado
+ */
+export const listPlans = <ThrowOnError extends boolean = false>(options?: Options<ListPlansData, ThrowOnError>): RequestResult<ListPlansResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListPlansResponses, unknown, ThrowOnError>({ url: '/plans', ...options });
+
+/**
+ * Un mes: lo planeado frente a lo real (month = YYYY-MM)
+ */
+export const getPlan = <ThrowOnError extends boolean = false>(options: Options<GetPlanData, ThrowOnError>): RequestResult<GetPlanResponses, unknown, ThrowOnError> => (options.client ?? client).get<GetPlanResponses, unknown, ThrowOnError>({ url: '/plans/{month}', ...options });
+
+/**
+ * Día de pago: confirma el reparto del mes (todo o nada). 409 si falta dinero.
+ */
+export const confirmPlan = <ThrowOnError extends boolean = false>(options: Options<ConfirmPlanData, ThrowOnError>): RequestResult<ConfirmPlanResponses, unknown, ThrowOnError> => (options.client ?? client).post<ConfirmPlanResponses, unknown, ThrowOnError>({
+    url: '/plans/{month}/confirm',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * Iniciar sesión (cookie httpOnly)

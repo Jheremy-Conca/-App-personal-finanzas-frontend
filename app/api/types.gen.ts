@@ -11,6 +11,8 @@ export type GoalDto = {
     achievedOn: string | null;
     active: boolean;
     percent: number;
+    reached: boolean;
+    estimatedMonth: string | null;
 };
 
 export type FundDto = {
@@ -141,6 +143,78 @@ export type SummaryDto = {
     goals: Array<GoalProgressDto>;
     loan: LoanBriefDto | null;
     nextStep: NextStepDto;
+};
+
+export type PlanSummaryDto = {
+    month: string;
+    status: 'DRAFT' | 'CONFIRMED';
+    salaryCents: number;
+    gratificationCents: number;
+    plannedCents: number;
+};
+
+export type IncomeComparisonDto = {
+    plannedCents: number;
+    realCents: number | null;
+};
+
+export type PersonalSpendingDto = {
+    budgetCents: number;
+    spentCents: number;
+};
+
+export type PlanLineDto = {
+    id: string;
+    source: 'SALARY' | 'GRATIFICATION';
+    kind: 'LOAN_PAYMENT' | 'FIXED_EXPENSE' | 'FUND_TRANSFER';
+    label: string;
+    amountCents: number;
+    fundName: string | null;
+    categoryName: string | null;
+    realCents: number | null;
+};
+
+export type PlanDetailDto = {
+    month: string;
+    status: 'DRAFT' | 'CONFIRMED';
+    confirmedAt: string | null;
+    salaryCents: number;
+    gratificationCents: number;
+    plannedCents: number;
+    differenceCents: number;
+    income: IncomeComparisonDto;
+    personalSpending: PersonalSpendingDto;
+    lines: Array<PlanLineDto>;
+};
+
+export type LineAdjustmentDto = {
+    id: string;
+    /**
+     * Nuevo monto en céntimos. 0 = quitar la línea este mes.
+     */
+    amountCents: number;
+};
+
+export type ConfirmPlanDto = {
+    /**
+     * Día de cobro (YYYY-MM-DD). Por defecto, hoy en Lima.
+     */
+    payDate?: string;
+    /**
+     * Sueldo real, si no es el esperado
+     */
+    salaryCents?: number;
+    gratificationCents?: number;
+    /**
+     * Ajustes a los montos propuestos
+     */
+    lines?: Array<LineAdjustmentDto>;
+};
+
+export type ConfirmPlanResultDto = {
+    month: string;
+    movementsCreated: number;
+    surplusCents: number;
 };
 
 export type LoginDto = {
@@ -317,6 +391,49 @@ export type GetSummaryResponses = {
 };
 
 export type GetSummaryResponse = GetSummaryResponses[keyof GetSummaryResponses];
+
+export type ListPlansData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/plans';
+};
+
+export type ListPlansResponses = {
+    200: Array<PlanSummaryDto>;
+};
+
+export type ListPlansResponse = ListPlansResponses[keyof ListPlansResponses];
+
+export type GetPlanData = {
+    body?: never;
+    path: {
+        month: string;
+    };
+    query?: never;
+    url: '/plans/{month}';
+};
+
+export type GetPlanResponses = {
+    200: PlanDetailDto;
+};
+
+export type GetPlanResponse = GetPlanResponses[keyof GetPlanResponses];
+
+export type ConfirmPlanData = {
+    body: ConfirmPlanDto;
+    path: {
+        month: string;
+    };
+    query?: never;
+    url: '/plans/{month}/confirm';
+};
+
+export type ConfirmPlanResponses = {
+    200: ConfirmPlanResultDto;
+};
+
+export type ConfirmPlanResponse = ConfirmPlanResponses[keyof ConfirmPlanResponses];
 
 export type LoginData = {
     body: LoginDto;
