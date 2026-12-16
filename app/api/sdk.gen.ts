@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ConfirmPlanData, ConfirmPlanResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSessionData, GetSessionResponses, GetSummaryData, GetSummaryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
+import type { ConfirmPlanData, ConfirmPlanResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, ExportCsvData, ExportCsvResponses, ExportJsonData, ExportJsonResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSavingsEvolutionData, GetSavingsEvolutionResponses, GetSessionData, GetSessionResponses, GetSpendingByCategoryData, GetSpendingByCategoryResponses, GetSummaryData, GetSummaryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, RestoreJsonData, RestoreJsonResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -103,6 +103,38 @@ export const getPlan = <ThrowOnError extends boolean = false>(options: Options<G
  */
 export const confirmPlan = <ThrowOnError extends boolean = false>(options: Options<ConfirmPlanData, ThrowOnError>): RequestResult<ConfirmPlanResponses, unknown, ThrowOnError> => (options.client ?? client).post<ConfirmPlanResponses, unknown, ThrowOnError>({
     url: '/plans/{month}/confirm',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Gastos por categoría en un rango de fechas
+ */
+export const getSpendingByCategory = <ThrowOnError extends boolean = false>(options: Options<GetSpendingByCategoryData, ThrowOnError>): RequestResult<GetSpendingByCategoryResponses, unknown, ThrowOnError> => (options.client ?? client).get<GetSpendingByCategoryResponses, unknown, ThrowOnError>({ url: '/reports/spending-by-category', ...options });
+
+/**
+ * Evolución del ahorro: saldo al cierre de cada mes
+ */
+export const getSavingsEvolution = <ThrowOnError extends boolean = false>(options?: Options<GetSavingsEvolutionData, ThrowOnError>): RequestResult<GetSavingsEvolutionResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetSavingsEvolutionResponses, unknown, ThrowOnError>({ url: '/reports/savings-evolution', ...options });
+
+/**
+ * Descarga todo (sin usuario ni contraseña) en un JSON para respaldo
+ */
+export const exportJson = <ThrowOnError extends boolean = false>(options?: Options<ExportJsonData, ThrowOnError>): RequestResult<ExportJsonResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ExportJsonResponses, unknown, ThrowOnError>({ url: '/export/json', ...options });
+
+/**
+ * Descarga un CSV: movimientos, fondos, metas, plan o prestamo
+ */
+export const exportCsv = <ThrowOnError extends boolean = false>(options: Options<ExportCsvData, ThrowOnError>): RequestResult<ExportCsvResponses, unknown, ThrowOnError> => (options.client ?? client).get<ExportCsvResponses, unknown, ThrowOnError>({ url: '/export/csv/{dataset}', ...options });
+
+/**
+ * Restaura desde el JSON exportado. REEMPLAZA todos los datos actuales (todo o nada).
+ */
+export const restoreJson = <ThrowOnError extends boolean = false>(options: Options<RestoreJsonData, ThrowOnError>): RequestResult<RestoreJsonResponses, unknown, ThrowOnError> => (options.client ?? client).post<RestoreJsonResponses, unknown, ThrowOnError>({
+    url: '/import/json',
     ...options,
     headers: {
         'Content-Type': 'application/json',
