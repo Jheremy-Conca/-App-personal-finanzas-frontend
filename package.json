@@ -16,7 +16,8 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "api:generate": "openapi-ts"
   },
   "dependencies": {
     "nuxt": "^4.7.1",
@@ -24,8 +25,10 @@
     "vue-router": "^5.7.2"
   },
   "devDependencies": {
+    "@hey-api/openapi-ts": "^0.99.0",
     "@nuxt/eslint": "^1.17.0",
     "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
