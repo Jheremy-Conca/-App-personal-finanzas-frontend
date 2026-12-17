@@ -89,8 +89,8 @@
     </DataState>
 
     <!-- Detalle -->
-    <div v-if="selected && !editing && !confirmingDelete" class="fixed inset-0 z-20 flex items-end bg-black/50" @click.self="selected = null" @keydown.esc="selected = null">
-      <div class="w-full rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] dark:bg-slate-900" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div v-if="selected && !editing && !confirmingDelete" class="fixed inset-0 z-20 flex items-end bg-black/50 sm:items-center sm:justify-center sm:p-4" @click.self="selected = null" @keydown.esc="selected = null">
+      <div class="w-full rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] dark:bg-slate-900" role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <h2 id="detail-title" class="text-xl font-bold">{{ movementTitle(selected) }}</h2>
         <p class="mt-1 text-3xl font-extrabold tabular-nums">{{ formatSoles(selected.amountCents) }}</p>
         <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base">

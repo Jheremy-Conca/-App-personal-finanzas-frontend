@@ -1,7 +1,7 @@
 <template>
-  <div class="fixed inset-0 z-20 flex items-end bg-black/50" @click.self="$emit('close')" @keydown.esc="$emit('close')">
+  <div class="fixed inset-0 z-20 flex items-end bg-black/50 sm:items-center sm:justify-center sm:p-4" @click.self="$emit('close')" @keydown.esc="$emit('close')">
     <form
-      class="w-full rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] dark:bg-slate-900"
+      class="w-full rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] dark:bg-slate-900"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pay-title"
