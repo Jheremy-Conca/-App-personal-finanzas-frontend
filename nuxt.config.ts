@@ -40,6 +40,8 @@ export default defineNuxtConfig({
       // financieros ni sesiones: las llamadas a la API no se cachean ni se reintentan offline.
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
       navigateFallback: '/',
+      // La API comparte origen en producción: nunca se sirve la cáscara en esas rutas
+      navigateFallbackDenylist: [/^\/(auth|health|funds|categories|movements|loan|summary|plans|reports|export|import|docs|openapi\.json)(\/|$)/],
       cleanupOutdatedCaches: true,
       runtimeCaching: [{ urlPattern: ({ url }) => url.origin !== self.location.origin, handler: 'NetworkOnly' }],
     },

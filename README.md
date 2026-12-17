@@ -62,3 +62,6 @@ npm run api:generate
 - El *service worker* solo guarda el **cascarón** de la app (HTML, JS, CSS, íconos) para que abra rápido. **Nunca guarda datos financieros ni la sesión**: las llamadas a la API van siempre a la red. Sin conexión verás la app, pero no tus datos.
 - Solo se activa en el sitio generado (`npm run generate`), no en `npm run dev`.
 - Para probarlo local: `npm run generate` y sirve `.output/public` con cualquier servidor estático (con respaldo a `200.html`).
+
+## Publicar en un solo origen
+Para servir la web desde la API (sin dominio propio): `NUXT_PUBLIC_API_BASE= npm run generate` (base vacía = mismo origen) y copiar `.output/public` al backend (`WEB_DIST_DIR`). Ver la guía en el repo backend: `docs/publicar-un-solo-origen.md`.
