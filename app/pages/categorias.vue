@@ -34,7 +34,7 @@
         Todavía no tienes categorías. Agrega la primera arriba.
       </p>
       <ul v-else-if="categories" class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
-        <li v-for="c in categories" :key="c.id" class="p-3">
+        <li v-for="c in visible" :key="c.id" class="p-3">
           <form v-if="editingId === c.id" class="flex items-center gap-2" novalidate @submit.prevent="rename(c.id)">
             <label :for="`edit-${c.id}`" class="sr-only">Nuevo nombre de {{ c.name }}</label>
             <input
@@ -57,6 +57,14 @@
           </div>
         </li>
       </ul>
+      <button
+        v-if="remaining > 0"
+        type="button"
+        class="mt-3 min-h-14 w-full rounded-2xl border border-slate-300 text-base font-bold dark:border-slate-600"
+        @click="more"
+      >
+        Ver más categorías ({{ remaining }})
+      </button>
     </DataState>
 
     <ConfirmDialog
@@ -91,6 +99,7 @@ import { checkCategoryName } from '~/utils/category'
 useHead({ title: 'Categorías · Finanzas' })
 const { data: categories, loading, error, load } = useLoader(() => call(listCategories()))
 onMounted(load)
+const { visible, remaining, more, showAll } = useShowMore(categories, 8)
 
 const newName = ref('')
 const formError = ref<string | null>(null)
@@ -118,6 +127,7 @@ async function add(): Promise<void> {
     await call(createCategory({ body: { name } }))
     newName.value = ''
     await load()
+    showAll()
     flash(`Agregaste "${name}"`)
   } catch (e) {
     formError.value = (e as Error).message

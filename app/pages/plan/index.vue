@@ -10,7 +10,7 @@
         Todavía no hay meses planeados.
       </p>
       <ul v-else class="flex flex-col gap-3">
-        <li v-for="p in plans" :key="p.month">
+        <li v-for="p in visible" :key="p.month">
           <NuxtLink
             :to="`/plan/${p.month}`"
             class="block rounded-2xl border bg-white p-4 active:bg-slate-100 dark:bg-slate-900 dark:active:bg-slate-800"
@@ -36,6 +36,14 @@
           </NuxtLink>
         </li>
       </ul>
+      <button
+        v-if="remaining > 0"
+        type="button"
+        class="mt-3 min-h-14 w-full rounded-2xl border border-slate-300 text-base font-bold dark:border-slate-600"
+        @click="more"
+      >
+        Ver más meses ({{ remaining }})
+      </button>
     </DataState>
   </div>
 </template>
@@ -48,4 +56,6 @@ useHead({ title: 'Plan · Finanzas' })
 const { data: plans, loading, error, load } = useLoader(() => call(listPlans()))
 onMounted(load)
 const nextMonth = computed(() => plans.value?.find((p) => p.status === 'DRAFT')?.month)
+const nextIndex = computed(() => (plans.value ?? []).findIndex((p) => p.status === 'DRAFT'))
+const { visible, remaining, more } = useShowMore(plans, 6, nextIndex)
 </script>
