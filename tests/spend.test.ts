@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pickSourceFund, sortCategories, spendableFunds } from '../app/utils/spend'
+import { incomeFund, pickSourceFund, sortCategories, spendableFunds } from '../app/utils/spend'
 
 const funds = [
   { id: 'e', name: 'Emergencia', kind: 'SAVINGS', balanceCents: 110000 },
@@ -28,4 +28,19 @@ describe('sortCategories', () => {
     expect(sortCategories(cats, 'c').map((x) => x.id)).toEqual(['c', 'a', 'b'])
   })
   it('sin última usada no cambia nada', () => expect(sortCategories(cats, null)).toEqual(cats))
+})
+
+describe('Hormiga primero', () => {
+  const cats = [{ id: 'a', name: 'Comida' }, { id: 'h', name: 'Hormiga' }, { id: 'c', name: 'Ocio' }]
+  it('Hormiga va primera y luego la última usada', () => {
+    expect(sortCategories(cats, 'c').map((x) => x.id)).toEqual(['h', 'c', 'a'])
+  })
+  it('sin Hormiga el orden de siempre', () => {
+    expect(sortCategories(cats.filter((x) => x.id !== 'h'), 'c').map((x) => x.id)).toEqual(['c', 'a'])
+  })
+})
+
+describe('incomeFund', () => {
+  it('el ingreso entra a Disponible', () => expect(incomeFund(funds)?.id).toBe('d'))
+  it('sin Disponible no hay destino', () => expect(incomeFund(funds.filter((f) => f.kind !== 'AVAILABLE'))).toBeUndefined())
 })

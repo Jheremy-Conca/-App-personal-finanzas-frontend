@@ -19,6 +19,9 @@
           <template v-else>
             <p class="text-slate-600 dark:text-slate-300">Total gastado</p>
             <p class="text-3xl font-extrabold tabular-nums" data-testid="spend-total">{{ formatSoles(spending.totalCents) }}</p>
+            <p v-if="ant" class="mt-3 rounded-xl bg-amber-50 p-3 text-amber-900 dark:bg-amber-950 dark:text-amber-100" data-testid="ant-total">
+              Gastos hormiga: <strong class="tabular-nums">{{ formatSoles(ant.totalCents) }}</strong> ({{ ant.percent }} % de lo gastado)
+            </p>
             <ul class="mt-4 flex flex-col gap-3" data-testid="spend-bars">
               <li v-for="c in spending.items" :key="c.categoryId">
                 <div class="flex items-baseline justify-between gap-2">
@@ -90,6 +93,7 @@ import { call } from '~/utils/api-error'
 import { formatMonthTitle } from '~/utils/format'
 import { currentMonthInLima, monthBounds, shiftMonth } from '~/utils/months'
 import { formatSoles } from '~/utils/money'
+import { ANT_CATEGORY } from '~/utils/spend'
 
 useHead({ title: 'Reportes · Finanzas' })
 
@@ -109,6 +113,7 @@ const { data: spending, loading: spendLoading, error: spendError, load: loadSpen
 const { data: savings, loading: savLoading, error: savError, load: loadSavings } = savingsLoader
 
 const maxCategory = computed(() => Math.max(1, ...(spending.value?.items.map((i) => i.totalCents) ?? [1])))
+const ant = computed(() => spending.value?.items.find((i) => i.name === ANT_CATEGORY) ?? null)
 const barWidth = (cents: number): number => Math.max(2, Math.round((cents / maxCategory.value) * 100))
 
 watch(month, loadSpending)
