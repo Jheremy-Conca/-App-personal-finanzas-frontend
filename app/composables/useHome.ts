@@ -45,7 +45,22 @@ export function useHome() {
     await load()
   }
 
-  return { summary, funds, categories, loading, error, load, addExpense }
+  async function addIncome(input: { amountCents: number; fundId: string; note: string }): Promise<void> {
+    await call(
+      createMovement({
+        body: {
+          type: 'INCOME',
+          occurredOn: todayInLima(),
+          amountCents: input.amountCents,
+          toFundId: input.fundId,
+          ...(input.note ? { note: input.note } : {}),
+        },
+      }),
+    )
+    await load()
+  }
+
+  return { summary, funds, categories, loading, error, load, addExpense, addIncome }
 }
 
 /** Borra lo guardado del inicio: tras mover dinero (reparto, pago) o al salir, no se muestran números viejos. */
