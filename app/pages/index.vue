@@ -102,13 +102,22 @@
       v-if="summary"
       class="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-10 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent px-4 pt-6 pb-3 dark:from-slate-950 dark:via-slate-950"
     >
-      <button
-        type="button"
-        class="mx-auto block min-h-16 w-full max-w-md rounded-2xl bg-emerald-700 text-xl font-bold text-white shadow-lg active:bg-emerald-800 dark:bg-emerald-400 dark:text-slate-950"
-        @click="openQuickSheet"
-      >
-        + Anotar gasto
-      </button>
+      <div class="mx-auto flex max-w-md gap-2">
+        <button
+          type="button"
+          class="min-h-16 flex-[3] rounded-2xl bg-emerald-700 text-xl font-bold text-white shadow-lg active:bg-emerald-800 dark:bg-emerald-400 dark:text-slate-950"
+          @click="openQuickSheet"
+        >
+          + Anotar gasto
+        </button>
+        <button
+          type="button"
+          class="min-h-16 flex-[2] rounded-2xl border-2 border-emerald-700 bg-white text-lg font-bold text-emerald-800 shadow-lg active:bg-emerald-50 dark:border-emerald-400 dark:bg-slate-900 dark:text-emerald-300"
+          @click="openIncomeSheet"
+        >
+          + Ingreso
+        </button>
+      </div>
     </div>
 
     <QuickExpenseSheet
@@ -120,6 +129,15 @@
       :error-message="saveError"
       @close="closeSheet"
       @submit="saveExpense"
+    />
+
+    <AddIncomeSheet
+      v-if="openIncome && incomeTarget"
+      :fund-name="incomeTarget.name"
+      :saving="saving"
+      :error-message="saveError"
+      @close="closeIncome"
+      @submit="saveIncome"
     />
 
     <p
@@ -135,12 +153,16 @@
 <script setup lang="ts">
 import { ApiError } from '~/utils/api-error'
 import type { ExpenseSubmit } from '~/components/QuickExpenseSheet.vue'
+import type { IncomeSubmit } from '~/components/AddIncomeSheet.vue'
+import { incomeFund } from '~/utils/spend'
 
 useHead({ title: 'Inicio · Finanzas' })
 const { session, signOut } = useSession()
-const { summary, funds, categories, loading, error, load, addExpense } = useHome()
+const { summary, funds, categories, loading, error, load, addExpense, addIncome } = useHome()
 
 const openSheet = ref(false)
+const openIncome = ref(false)
+const incomeTarget = computed(() => incomeFund(funds.value))
 const saving = ref(false)
 const saveError = ref<string | null>(null)
 const toast = ref<string | null>(null)
@@ -164,6 +186,31 @@ function openQuickSheet(): void {
 function closeSheet(): void {
   openSheet.value = false
   saveError.value = null
+}
+
+function openIncomeSheet(): void {
+  toast.value = null
+  openIncome.value = true
+}
+
+function closeIncome(): void {
+  openIncome.value = false
+  saveError.value = null
+}
+
+async function saveIncome(input: IncomeSubmit): Promise<void> {
+  if (!incomeTarget.value) return
+  saving.value = true
+  saveError.value = null
+  try {
+    await addIncome({ ...input, fundId: incomeTarget.value.id })
+    openIncome.value = false
+    showToast(`Ingreso guardado: ${formatSoles(input.amountCents)}`)
+  } catch (e) {
+    saveError.value = e instanceof ApiError ? e.message : 'No se pudo guardar. Inténtalo de nuevo.'
+  } finally {
+    saving.value = false
+  }
 }
 
 async function saveExpense(input: ExpenseSubmit): Promise<void> {
