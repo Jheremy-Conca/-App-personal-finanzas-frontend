@@ -23,8 +23,15 @@ export function pickSourceFund(candidates: SourceFund[], amountCents: number | n
   return [...candidates].sort((a, b) => b.balanceCents - a.balanceCents)[0]
 }
 
-/** Categorías con la última usada primero (menos toques para el gasto de siempre). */
-export function sortCategories<T extends { id: string }>(categories: T[], lastId: string | null): T[] {
-  if (!lastId) return categories
-  return [...categories].sort((a, b) => Number(b.id === lastId) - Number(a.id === lastId))
+export const ANT_CATEGORY = 'Hormiga'
+
+/** Categorías: Hormiga primero (el gasto de todos los días), luego la última usada. */
+export function sortCategories<T extends { id: string; name?: string }>(categories: T[], lastId: string | null): T[] {
+  const rank = (c: T) => (c.name === ANT_CATEGORY ? 0 : c.id === lastId ? 1 : 2)
+  return [...categories].sort((a, b) => rank(a) - rank(b))
+}
+
+/** Fondo al que entra un ingreso del día a día: Disponible (cuenta en "Puedes gastar"). */
+export function incomeFund<T extends { kind: string }>(funds: T[]): T | undefined {
+  return funds.find((f) => f.kind === 'AVAILABLE')
 }
