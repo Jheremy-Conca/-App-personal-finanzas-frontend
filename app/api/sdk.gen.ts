@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ConfirmPlanData, ConfirmPlanResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, ExportCsvData, ExportCsvResponses, ExportJsonData, ExportJsonResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSavingsEvolutionData, GetSavingsEvolutionResponses, GetSessionData, GetSessionResponses, GetSpendingByCategoryData, GetSpendingByCategoryResponses, GetSummaryData, GetSummaryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, RestoreJsonData, RestoreJsonResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
+import type { ConfirmPlanData, ConfirmPlanResponses, CreateCategoryData, CreateCategoryResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, ExportCsvData, ExportCsvResponses, ExportJsonData, ExportJsonResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSavingsEvolutionData, GetSavingsEvolutionResponses, GetSessionData, GetSessionResponses, GetSpendingByCategoryData, GetSpendingByCategoryResponses, GetSummaryData, GetSummaryResponses, HideCategoryData, HideCategoryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, RenameCategoryData, RenameCategoryResponses, RestoreJsonData, RestoreJsonResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -29,6 +29,35 @@ export const getHealth = <ThrowOnError extends boolean = false>(options?: Option
 export const listFunds = <ThrowOnError extends boolean = false>(options?: Options<ListFundsData, ThrowOnError>): RequestResult<ListFundsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListFundsResponses, unknown, ThrowOnError>({ url: '/funds', ...options });
 
 export const listCategories = <ThrowOnError extends boolean = false>(options?: Options<ListCategoriesData, ThrowOnError>): RequestResult<ListCategoriesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListCategoriesResponses, unknown, ThrowOnError>({ url: '/categories', ...options });
+
+/**
+ * Agregar una categoría (si estaba oculta con ese nombre, se vuelve a mostrar)
+ */
+export const createCategory = <ThrowOnError extends boolean = false>(options: Options<CreateCategoryData, ThrowOnError>): RequestResult<CreateCategoryResponses, unknown, ThrowOnError> => (options.client ?? client).post<CreateCategoryResponses, unknown, ThrowOnError>({
+    url: '/categories',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Ocultar (no se borra: los gastos y reportes anteriores la conservan)
+ */
+export const hideCategory = <ThrowOnError extends boolean = false>(options: Options<HideCategoryData, ThrowOnError>): RequestResult<HideCategoryResponses, unknown, ThrowOnError> => (options.client ?? client).delete<HideCategoryResponses, unknown, ThrowOnError>({ url: '/categories/{id}', ...options });
+
+/**
+ * Cambiar el nombre
+ */
+export const renameCategory = <ThrowOnError extends boolean = false>(options: Options<RenameCategoryData, ThrowOnError>): RequestResult<RenameCategoryResponses, unknown, ThrowOnError> => (options.client ?? client).patch<RenameCategoryResponses, unknown, ThrowOnError>({
+    url: '/categories/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * Buscar y filtrar movimientos
