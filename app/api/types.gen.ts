@@ -28,6 +28,10 @@ export type CategoryDto = {
     name: string;
 };
 
+export type CategoryNameDto = {
+    name: string;
+};
+
 export type CreateMovementDto = {
     type: 'OPENING' | 'INCOME' | 'EXPENSE' | 'TRANSFER' | 'LOAN_PAYMENT' | 'ADJUSTMENT';
     occurredOn: string;
@@ -314,6 +318,49 @@ export type ListCategoriesResponses = {
 };
 
 export type ListCategoriesResponse = ListCategoriesResponses[keyof ListCategoriesResponses];
+
+export type CreateCategoryData = {
+    body: CategoryNameDto;
+    path?: never;
+    query?: never;
+    url: '/categories';
+};
+
+export type CreateCategoryResponses = {
+    201: CategoryDto;
+};
+
+export type CreateCategoryResponse = CreateCategoryResponses[keyof CreateCategoryResponses];
+
+export type HideCategoryData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/categories/{id}';
+};
+
+export type HideCategoryResponses = {
+    204: void;
+};
+
+export type HideCategoryResponse = HideCategoryResponses[keyof HideCategoryResponses];
+
+export type RenameCategoryData = {
+    body: CategoryNameDto;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/categories/{id}';
+};
+
+export type RenameCategoryResponses = {
+    200: CategoryDto;
+};
+
+export type RenameCategoryResponse = RenameCategoryResponses[keyof RenameCategoryResponses];
 
 export type ListMovementsData = {
     body?: never;

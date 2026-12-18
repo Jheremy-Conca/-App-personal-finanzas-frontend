@@ -38,20 +38,84 @@
                 </p>
               </li>
             </ul>
+
+            <button
+              type="button"
+              class="mt-3 min-h-12 w-full rounded-xl border border-slate-300 px-3 font-medium dark:border-slate-600"
+              :aria-label="`Corregir saldo de ${f.name}`"
+              @click="startAdjust(f)"
+            >
+              Corregir saldo
+            </button>
           </li>
         </ul>
       </div>
     </DataState>
+
+    <AdjustBalanceSheet
+      v-if="adjusting"
+      :fund="adjusting"
+      :saving="saving"
+      :error-message="adjustError"
+      @close="adjusting = null"
+      @submit="adjust"
+    />
+    <p
+      v-if="toast"
+      class="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-md rounded-xl bg-slate-900 p-4 text-center font-medium text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
+      role="status"
+    >
+      {{ toast }}
+    </p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { type FundDto, listFunds } from '~/api'
+import { type FundDto, createMovement, listFunds } from '~/api'
+import type { AdjustSubmit } from '~/components/AdjustBalanceSheet.vue'
 import { call } from '~/utils/api-error'
+import { todayInLima } from '~/utils/format'
 
 useHead({ title: 'Metas · Finanzas' })
 const { data: funds, loading, error, load } = useLoader(() => call(listFunds()))
 onMounted(load)
+
+const adjusting = ref<{ id: string; name: string; balanceCents: number } | null>(null)
+const saving = ref(false)
+const adjustError = ref<string | null>(null)
+const toast = ref<string | null>(null)
+
+function startAdjust(f: FundDto): void {
+  adjustError.value = null
+  adjusting.value = { id: f.id, name: f.name, balanceCents: f.balanceCents }
+}
+
+async function adjust(a: AdjustSubmit): Promise<void> {
+  saving.value = true
+  adjustError.value = null
+  try {
+    await call(
+      createMovement({
+        body: {
+          type: 'ADJUSTMENT',
+          occurredOn: todayInLima(),
+          amountCents: a.amountCents,
+          ...(a.side === 'to' ? { toFundId: a.fundId } : { fromFundId: a.fundId }),
+          note: a.note,
+        },
+      }),
+    )
+    const name = adjusting.value?.name ?? ''
+    adjusting.value = null
+    await load()
+    toast.value = `Saldo de ${name} corregido`
+    setTimeout(() => (toast.value = null), 4000)
+  } catch (e) {
+    adjustError.value = (e as Error).message
+  } finally {
+    saving.value = false
+  }
+}
 
 const groups = computed(() => {
   const all = funds.value ?? []

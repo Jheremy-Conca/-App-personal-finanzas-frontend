@@ -27,6 +27,7 @@ const { label, cycle } = useTheme()
 const { signOut } = useSession()
 const links = [
   { to: '/prestamo', icon: '💳', label: 'Préstamo', hint: 'Pagos, deuda y fecha estimada de término' },
+  { to: '/categorias', icon: '🏷️', label: 'Categorías', hint: 'Agregar, renombrar u ocultar las de tus gastos' },
   { to: '/reportes', icon: '📊', label: 'Reportes', hint: 'Gastos por categoría y evolución del ahorro' },
   { to: '/respaldo', icon: '💾', label: 'Respaldo', hint: 'Exportar a CSV o JSON y restaurar' },
 ]
