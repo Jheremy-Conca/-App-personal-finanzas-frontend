@@ -161,4 +161,4 @@ y copiar `.output/public` a la carpeta `web/` del repositorio del backend, que l
 ## Repositorios relacionados
 - [finanzas-api](https://github.com/Jheremy-Conca/-App-personal-finanzas-backend): la API (NestJS, Prisma y PostgreSQL).
 
-Proyecto personal. No tiene una licencia de código abierto definida.
+Código abierto bajo la licencia [MIT](LICENSE). Es un proyecto personal: no incluye datos reales, claves ni contraseñas.
