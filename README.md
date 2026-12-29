@@ -60,7 +60,8 @@ Anota un gasto en segundos, mira cuánto puedes gastar este mes y sigue el avanc
 | `/metas` | Fondos con saldo, metas, porcentaje y mes estimado; botón «Corregir saldo» en cada fondo |
 | `/dia-de-pago` | Ingresas lo que cobraste, ajustas el reparto propuesto y confirmas (avisa si sobra o falta) |
 | `/plan` y `/plan/AAAA-MM` | Meses del plan («Ver más meses») y el detalle «Plan» frente a «Real» |
-| `/prestamo` | Deuda, pagos, fecha de término, registrar un pago e interés |
+| `/prestamo` | Deuda, pagos, fecha de término, registrar un pago, interés y corregir el préstamo |
+| `/me-deben` | A quién le prestaste, pagos que te hacen y total por cobrar |
 | `/movimientos` | Lista por fecha (de a 50 con «Ver más»), búsqueda en notas, filtros por tipo, categoría, fondo y fechas, editar y eliminar con confirmación |
 | `/reportes` | Gastos por categoría (por mes) y evolución del ahorro (gráfico y tabla) |
 | `/categorias` | Agregar, renombrar u ocultar categorías |
@@ -128,7 +129,7 @@ Detalles técnicos:
 
 ## Pruebas
 ```bash
-npm test      # 64 pruebas: utilidades de dinero, fechas, plan, ajustes, paginación y componentes
+npm test      # 82 pruebas: utilidades de dinero, fechas, plan, ajustes, paginación y componentes
 npm run lint
 npm run typecheck
 ```

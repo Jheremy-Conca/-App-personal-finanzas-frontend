@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ConfirmPlanData, ConfirmPlanResponses, CreateCategoryData, CreateCategoryResponses, CreateMovementData, CreateMovementResponses, DeleteMovementData, DeleteMovementResponses, ExportCsvData, ExportCsvResponses, ExportJsonData, ExportJsonResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSavingsEvolutionData, GetSavingsEvolutionResponses, GetSessionData, GetSessionResponses, GetSpendingByCategoryData, GetSpendingByCategoryResponses, GetSummaryData, GetSummaryResponses, HideCategoryData, HideCategoryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, RenameCategoryData, RenameCategoryResponses, RestoreJsonData, RestoreJsonResponses, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateMovementData, UpdateMovementResponses } from './types.gen';
+import type { AddReceivablePaymentData, AddReceivablePaymentResponses, ConfirmPlanData, ConfirmPlanResponses, CreateCategoryData, CreateCategoryResponses, CreateMovementData, CreateMovementResponses, CreateReceivableData, CreateReceivableResponses, DeleteMovementData, DeleteMovementResponses, DeleteReceivableData, DeleteReceivablePaymentData, DeleteReceivablePaymentResponses, DeleteReceivableResponses, ExportCsvData, ExportCsvResponses, ExportJsonData, ExportJsonResponses, GetHealthData, GetHealthResponses, GetLoanData, GetLoanResponses, GetMovementData, GetMovementResponses, GetPlanData, GetPlanResponses, GetSavingsEvolutionData, GetSavingsEvolutionResponses, GetSessionData, GetSessionResponses, GetSpendingByCategoryData, GetSpendingByCategoryResponses, GetSummaryData, GetSummaryResponses, HideCategoryData, HideCategoryResponses, ListCategoriesData, ListCategoriesResponses, ListFundsData, ListFundsResponses, ListMovementsData, ListMovementsResponses, ListPlansData, ListPlansResponses, ListReceivablesData, ListReceivablesResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, RenameCategoryData, RenameCategoryResponses, RestoreJsonData, RestoreJsonResponses, UpdateLoanData, UpdateLoanInterestData, UpdateLoanInterestResponses, UpdateLoanResponses, UpdateMovementData, UpdateMovementResponses, UpdateReceivableData, UpdateReceivableResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -101,6 +101,18 @@ export const updateMovement = <ThrowOnError extends boolean = false>(options: Op
 export const getLoan = <ThrowOnError extends boolean = false>(options?: Options<GetLoanData, ThrowOnError>): RequestResult<GetLoanResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetLoanResponses, unknown, ThrowOnError>({ url: '/loan', ...options });
 
 /**
+ * Corregir el préstamo: nombre, fecha de inicio o deuda actual
+ */
+export const updateLoan = <ThrowOnError extends boolean = false>(options: Options<UpdateLoanData, ThrowOnError>): RequestResult<UpdateLoanResponses, unknown, ThrowOnError> => (options.client ?? client).patch<UpdateLoanResponses, unknown, ThrowOnError>({
+    url: '/loan',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
  * Cambiar el interés mensual (0 por defecto)
  */
 export const updateLoanInterest = <ThrowOnError extends boolean = false>(options: Options<UpdateLoanInterestData, ThrowOnError>): RequestResult<UpdateLoanInterestResponses, unknown, ThrowOnError> => (options.client ?? client).patch<UpdateLoanInterestResponses, unknown, ThrowOnError>({
@@ -111,6 +123,57 @@ export const updateLoanInterest = <ThrowOnError extends boolean = false>(options
         ...options.headers
     }
 });
+
+/**
+ * Me deben: lo que prestaste, lo que te devolvieron y lo que falta
+ */
+export const listReceivables = <ThrowOnError extends boolean = false>(options?: Options<ListReceivablesData, ThrowOnError>): RequestResult<ListReceivablesResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ListReceivablesResponses, unknown, ThrowOnError>({ url: '/receivables', ...options });
+
+/**
+ * Anotar a quién le prestaste (no mueve tus fondos)
+ */
+export const createReceivable = <ThrowOnError extends boolean = false>(options: Options<CreateReceivableData, ThrowOnError>): RequestResult<CreateReceivableResponses, unknown, ThrowOnError> => (options.client ?? client).post<CreateReceivableResponses, unknown, ThrowOnError>({
+    url: '/receivables',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Borrar un préstamo anotado por error (con sus pagos)
+ */
+export const deleteReceivable = <ThrowOnError extends boolean = false>(options: Options<DeleteReceivableData, ThrowOnError>): RequestResult<DeleteReceivableResponses, unknown, ThrowOnError> => (options.client ?? client).delete<DeleteReceivableResponses, unknown, ThrowOnError>({ url: '/receivables/{id}', ...options });
+
+/**
+ * Corregir nombre, monto, fecha o nota
+ */
+export const updateReceivable = <ThrowOnError extends boolean = false>(options: Options<UpdateReceivableData, ThrowOnError>): RequestResult<UpdateReceivableResponses, unknown, ThrowOnError> => (options.client ?? client).patch<UpdateReceivableResponses, unknown, ThrowOnError>({
+    url: '/receivables/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Anotar un pago que te hizo la persona
+ */
+export const addReceivablePayment = <ThrowOnError extends boolean = false>(options: Options<AddReceivablePaymentData, ThrowOnError>): RequestResult<AddReceivablePaymentResponses, unknown, ThrowOnError> => (options.client ?? client).post<AddReceivablePaymentResponses, unknown, ThrowOnError>({
+    url: '/receivables/{id}/payments',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Quitar un pago anotado por error
+ */
+export const deleteReceivablePayment = <ThrowOnError extends boolean = false>(options: Options<DeleteReceivablePaymentData, ThrowOnError>): RequestResult<DeleteReceivablePaymentResponses, unknown, ThrowOnError> => (options.client ?? client).delete<DeleteReceivablePaymentResponses, unknown, ThrowOnError>({ url: '/receivables/{id}/payments/{paymentId}', ...options });
 
 /**
  * Pantalla de inicio: cuánto puedo gastar, metas, deuda y próximo paso
