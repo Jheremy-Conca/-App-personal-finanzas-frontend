@@ -103,11 +103,73 @@ export type LoanDto = {
     payments: Array<LoanPaymentDto>;
 };
 
+export type UpdateLoanDto = {
+    name?: string;
+    startedOn?: string;
+    /**
+     * Deuda que quieres ver hoy, en céntimos. La app ajusta el monto original; los pagos no se tocan.
+     */
+    currentDebtCents?: number;
+};
+
 export type UpdateLoanInterestDto = {
     /**
      * Interés mensual en puntos básicos (100 = 1 %). 0 = sin interés.
      */
     monthlyInterestBps: number;
+};
+
+export type ReceivablePaymentDto = {
+    id: string;
+    paidOn: string;
+    amountCents: number;
+    note: string | null;
+};
+
+export type ReceivableDto = {
+    id: string;
+    personName: string;
+    amountCents: number;
+    lentOn: string;
+    note: string | null;
+    paidCents: number;
+    pendingCents: number;
+    settled: boolean;
+    payments: Array<ReceivablePaymentDto>;
+};
+
+export type ReceivablesDto = {
+    totalPendingCents: number;
+    items: Array<ReceivableDto>;
+};
+
+export type CreateReceivableDto = {
+    /**
+     * A quién le prestaste
+     */
+    personName: string;
+    /**
+     * Céntimos enteros (S/ 50 = 5000)
+     */
+    amountCents: number;
+    lentOn: string;
+    note?: string;
+};
+
+export type UpdateReceivableDto = {
+    personName?: string;
+    amountCents?: number;
+    lentOn?: string;
+    /**
+     * Vacío borra la nota
+     */
+    note?: string;
+};
+
+export type CreateReceivablePaymentDto = {
+    amountCents: number;
+    paidOn: string;
+    note?: string;
 };
 
 export type SpendableDto = {
@@ -267,6 +329,7 @@ export type RestoreResultDto = {
     goals: number;
     loans: number;
     categories: number;
+    receivables: number;
 };
 
 export type LoginDto = {
@@ -461,6 +524,19 @@ export type GetLoanResponses = {
 
 export type GetLoanResponse = GetLoanResponses[keyof GetLoanResponses];
 
+export type UpdateLoanData = {
+    body: UpdateLoanDto;
+    path?: never;
+    query?: never;
+    url: '/loan';
+};
+
+export type UpdateLoanResponses = {
+    200: LoanDto;
+};
+
+export type UpdateLoanResponse = UpdateLoanResponses[keyof UpdateLoanResponses];
+
 export type UpdateLoanInterestData = {
     body: UpdateLoanInterestDto;
     path?: never;
@@ -473,6 +549,93 @@ export type UpdateLoanInterestResponses = {
 };
 
 export type UpdateLoanInterestResponse = UpdateLoanInterestResponses[keyof UpdateLoanInterestResponses];
+
+export type ListReceivablesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/receivables';
+};
+
+export type ListReceivablesResponses = {
+    200: ReceivablesDto;
+};
+
+export type ListReceivablesResponse = ListReceivablesResponses[keyof ListReceivablesResponses];
+
+export type CreateReceivableData = {
+    body: CreateReceivableDto;
+    path?: never;
+    query?: never;
+    url: '/receivables';
+};
+
+export type CreateReceivableResponses = {
+    201: ReceivableDto;
+};
+
+export type CreateReceivableResponse = CreateReceivableResponses[keyof CreateReceivableResponses];
+
+export type DeleteReceivableData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/receivables/{id}';
+};
+
+export type DeleteReceivableResponses = {
+    204: void;
+};
+
+export type DeleteReceivableResponse = DeleteReceivableResponses[keyof DeleteReceivableResponses];
+
+export type UpdateReceivableData = {
+    body: UpdateReceivableDto;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/receivables/{id}';
+};
+
+export type UpdateReceivableResponses = {
+    200: ReceivableDto;
+};
+
+export type UpdateReceivableResponse = UpdateReceivableResponses[keyof UpdateReceivableResponses];
+
+export type AddReceivablePaymentData = {
+    body: CreateReceivablePaymentDto;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/receivables/{id}/payments';
+};
+
+export type AddReceivablePaymentResponses = {
+    201: ReceivableDto;
+};
+
+export type AddReceivablePaymentResponse = AddReceivablePaymentResponses[keyof AddReceivablePaymentResponses];
+
+export type DeleteReceivablePaymentData = {
+    body?: never;
+    path: {
+        id: string;
+        paymentId: string;
+    };
+    query?: never;
+    url: '/receivables/{id}/payments/{paymentId}';
+};
+
+export type DeleteReceivablePaymentResponses = {
+    200: ReceivableDto;
+};
+
+export type DeleteReceivablePaymentResponse = DeleteReceivablePaymentResponses[keyof DeleteReceivablePaymentResponses];
 
 export type GetSummaryData = {
     body?: never;
