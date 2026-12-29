@@ -22,6 +22,14 @@
         </section>
 
         <button
+          type="button"
+          class="min-h-12 rounded-2xl border border-slate-300 font-semibold dark:border-slate-600"
+          @click="openEdit"
+        >
+          Corregir préstamo
+        </button>
+
+        <button
           v-if="loan.debtCents > 0"
           type="button"
           class="min-h-14 rounded-2xl bg-emerald-700 text-lg font-bold text-white active:bg-emerald-800 dark:bg-emerald-400 dark:text-slate-950"
@@ -83,6 +91,14 @@
       @close="paying = false"
       @submit="pay"
     />
+    <EditLoanSheet
+      v-if="editing && loan"
+      :loan="{ debtCents: loan.debtCents, name: loan.name, startedOn: loan.startedOn }"
+      :saving="saving"
+      :error-message="editError"
+      @close="editing = false"
+      @submit="saveEdit"
+    />
     <p
       v-if="toast"
       class="fixed inset-x-4 bottom-24 z-30 mx-auto max-w-md rounded-xl bg-slate-900 p-4 text-center font-medium text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
@@ -94,14 +110,17 @@
 </template>
 
 <script setup lang="ts">
-import { createMovement, getLoan, listFunds, updateLoanInterest } from '~/api'
+import { createMovement, getLoan, listFunds, updateLoan, updateLoanInterest } from '~/api'
 import { ApiError, call } from '~/utils/api-error'
+import type { LoanEdit } from '~/utils/receivable'
 
 useHead({ title: 'Préstamo · Finanzas' })
 const { data: loan, loading, error, load } = useLoader(() => call(getLoan()))
 onMounted(load)
 
 const paying = ref(false)
+const editing = ref(false)
+const editError = ref<string | null>(null)
 const saving = ref(false)
 const payError = ref<string | null>(null)
 const payFunds = ref<ReturnType<typeof spendableFunds>>([])
@@ -113,6 +132,27 @@ const savingInterest = ref(false)
 function flash(text: string): void {
   toast.value = text
   setTimeout(() => (toast.value = null), 4000)
+}
+
+function openEdit(): void {
+  editError.value = null
+  editing.value = true
+}
+
+async function saveEdit(input: LoanEdit): Promise<void> {
+  saving.value = true
+  editError.value = null
+  try {
+    await call(updateLoan({ body: input }))
+    clearHomeCache()
+    editing.value = false
+    await load()
+    flash('Préstamo corregido')
+  } catch (e) {
+    editError.value = e instanceof ApiError ? e.message : 'No se pudo guardar. Inténtalo de nuevo.'
+  } finally {
+    saving.value = false
+  }
 }
 
 async function openPay(): Promise<void> {
